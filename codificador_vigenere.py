@@ -11,13 +11,36 @@ texto_codificado = Path(r"C:\Users\Usuario\Desktop\AC_Kauã\Projetos\cifra_de_vi
 texto_decodificado = Path(r"C:\Users\Usuario\Desktop\AC_Kauã\Projetos\cifra_de_vigenere\texto_decodificado.txt")
 
 
-chave = input("Digite a chave que será utilizada: ").strip().lower()
+validacao_chave = False
+erro = 0
 
 
+while validacao_chave == False:
+
+
+    chave = input("INSIRA A CHAVE DA CRIPTOGRAFIA: ")
+    
+    for caractere in chave:
+
+        if caractere not in ALFABETO:
+            erro += 1
+
+
+    if erro == 0:
+        validacao_chave = True
+
+    if erro >= 1:
+        print("CHAVE INVÁLIDA - CHAVES PODEM CONTER APENAS LETRAS")
+        erro = 0
+
+
+        
 codificar_decodificar = input("Codificar = [1] Decodificar = [2] ")
+
 while codificar_decodificar not in "12":
     print("OPÇÃO INVÁLIDA")
     codificar_decodificar = input("Codificar = [1] Decodificar = [2] ")
+
 
 
 if int(codificar_decodificar) == 1:
@@ -167,6 +190,12 @@ if codificar_decodificar == 2:
 
 with open(destino, "w", encoding="utf-8") as arquivo:
     arquivo.write("".join(cifra))
+
+
+while True:
+    encerrar = int(input("Para encerrar aplicação digite [1]"))
+    if encerrar == 1:
+        break
 
 
 
